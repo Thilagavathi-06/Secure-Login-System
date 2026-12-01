@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block title %}Your dashboard{% endblock %}{% block content %}
+<section class="dashboard-wrap">
+  <div class="dash-heading"><span class="eyebrow">YOUR ACCOUNT</span><h1>Good to have you here, {{ user['full_name'].split(' ')[0] }}.</h1><p class="muted">Here’s a snapshot of your Bluehaven profile.</p></div>
+  <div class="profile-card"><div class="avatar">{{ user['full_name'][0]|upper }}</div><div><span class="eyebrow">PROFILE</span><h2>{{ user['full_name'] }}</h2><p class="muted">@{{ user['username'] }}</p></div><span class="status-pill"><i></i> Account active</span></div>
+  <div class="details-grid">
+    <article class="detail-card"><span class="detail-icon">✉</span><span class="eyebrow">EMAIL ADDRESS</span><strong>{{ user['email'] }}</strong><small>Used for account access</small></article>
+    <article class="detail-card"><span class="detail-icon">◷</span><span class="eyebrow">MEMBER SINCE</span><strong>{{ user['created_at'].strftime('%B %d, %Y') if user['created_at'] else '—' }}</strong><small>Your Bluehaven journey began</small></article>
+    <article class="detail-card"><span class="detail-icon">✦</span><span class="eyebrow">TWO-FACTOR AUTHENTICATION</span><strong>{{ 'Enabled' if user['two_factor_enabled'] else 'Optional' }}</strong><small><a href="{{ url_for('manage_two_factor') }}">{{ 'Manage authenticator' if user['two_factor_enabled'] else 'Add an authenticator app' }}</a></small></article>
+  </div>
+</section>{% endblock %}

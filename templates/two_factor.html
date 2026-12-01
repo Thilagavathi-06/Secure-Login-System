@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block title %}Two-factor authentication{% endblock %}{% block content %}
+<section class="simple-auth"><div class="auth-card"><span class="eyebrow">ACCOUNT SECURITY</span><h2>Two-factor authentication</h2>
+{% if user['two_factor_enabled'] %}
+  <p class="muted">An authenticator code is required whenever you sign in with your password.</p>
+  <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="disable"><label for="password">Current password</label><input class="form-control" id="password" name="password" type="password" autocomplete="current-password" required><label for="code">Current authenticator code</label><input class="form-control" id="code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,8}" maxlength="8" required><button class="btn btn-outline-primary w-100 submit-btn" type="submit">Disable two-factor authentication</button></form>
+{% else %}
+  <p class="muted">Add an authenticator app such as Google Authenticator, Microsoft Authenticator, or 1Password. Choose manual setup and enter this key:</p>
+  <p><strong class="totp-secret">{{ pending_secret }}</strong></p><p class="field-hint">Account: {{ user['username'] }} · Issuer: Bluehaven · Time-based code (6 digits, 30 seconds)</p>
+  <p class="field-hint">Or enter this setup URI if your app supports it:</p><p class="totp-uri">{{ provisioning_uri }}</p>
+  <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="enable"><label for="code">Enter the current code to confirm setup</label><input class="form-control" id="code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,8}" maxlength="8" required><button class="btn btn-primary w-100 submit-btn" type="submit">Confirm and enable 2FA</button></form>
+{% endif %}
+<p class="form-foot"><a href="{{ url_for('dashboard') }}">Back to your account</a></p></div></section>{% endblock %}
